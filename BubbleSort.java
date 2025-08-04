@@ -1,4 +1,4 @@
-public BubbleSort {
+public class BubbleSort {
 	
 	public static void main(String[] args) {
 		int[] intArr = {1,2,6,5,8,7,9};

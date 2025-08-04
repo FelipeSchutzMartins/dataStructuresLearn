@@ -1,4 +1,4 @@
-public class MasterClass {
+public class BinaryTree {
 	public static void main(String... args) {
 
 	}
@@ -13,6 +13,7 @@ class Node {
 		this.value = value;
 	}
 }
+
 class SearchTree {
 	Node root;
 	public SearchTree(){
@@ -59,37 +60,36 @@ class SearchTree {
 	}
 	
 	private void remove(Integer value) {
-		if (!this.root) {
-			return false;
+		if (this.root == null) {
+			return;
 		}
 		
 		Node currentNode = this.root;
 		Node parentNode = null;
 		
-		while (currentNode) {
+		while (currentNode != null) {
 			if (value < currentNode.value) {
 				parentNode = currentNode;
-				currentNode = currentNode.left
+				currentNode = currentNode.left;
 			} else if (value > currentNode.value) {
 				parentNode = currentNode;
-				currentNode = currentNode.right
+				currentNode = currentNode.right;
 			} else if (value == currentNode.value) {
 
-				if (currentNode.right === null) {
-				  if (parentNode === null) {
+				if (currentNode.right == null) {
+				  if (parentNode == null) {
 					this.root = currentNode.left;
 				  } else {
 					if (currentNode.value < parentNode.value) {
 					  parentNode.left = currentNode.left;
-
 					} else if (currentNode.value > parentNode.value) {
 					  parentNode.right = currentNode.left;
 					}
 				  }
 
-				} else if (currentNode.right.left === null) {
+				} else if (currentNode.right.left == null) {
 				  currentNode.right.left = currentNode.left;
-				  if (parentNode === null) {
+				  if (parentNode == null) {
 					this.root = currentNode.right;
 				  } else {
 					if (currentNode.value < parentNode.value) {
@@ -101,9 +101,9 @@ class SearchTree {
 				  }
 
 				} else {
-				  let leftmost = currentNode.right.left;
-				  let leftmostParent = currentNode.right;
-				  while (leftmost.left !== null) {
+				  Node leftmost = currentNode.right.left;
+				  Node leftmostParent = currentNode.right;
+				  while (leftmost.left != null) {
 					leftmostParent = leftmost;
 					leftmost = leftmost.left;
 				  }
@@ -112,7 +112,7 @@ class SearchTree {
 				  leftmost.left = currentNode.left;
 				  leftmost.right = currentNode.right;
 
-				  if (parentNode === null) {
+				  if (parentNode == null) {
 					this.root = leftmost;
 				  } else {
 					if (currentNode.value < parentNode.value) {
