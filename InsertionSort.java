@@ -4,9 +4,10 @@ public class InsertionSort {
     
     public static void main(String... args) {
         int[] arr = new int[10];
+        Random random = new Random();
 
         for (int i=0; i < arr.length; i++) {
-            arr[i] = new Random().nextInt(100);
+            arr[i] = random.nextInt(100);
         }
 
         insertionSort(arr);
